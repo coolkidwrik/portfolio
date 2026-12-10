@@ -2,6 +2,13 @@
 
 **Live site: [ckwrik.vercel.app](https://ckwrik.vercel.app)**
 
+[![CI](https://github.com/coolkidwrik/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/coolkidwrik/portfolio/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_6-646CFF?logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_3-06B6D4?logo=tailwindcss&logoColor=white)
+
 My personal portfolio: a React + TypeScript single-page app with an interactive Three.js scene, custom GLSL shaders, and scroll-driven camera animation.
 
 ![Hero section: a 3D space scene with my name over it](public/portfolio.png)
@@ -103,6 +110,7 @@ npm run dev        # dev server at http://localhost:5173
 | `npm run build` | Type-check with `tsc`, then build to `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Type-check with `tsc` |
 
 ## Deployment
 
