@@ -14,4 +14,17 @@ export const friends: Friend[] = [
     url: "https://shahrukhprithibi.vercel.app/",
     tagline: "Data Scientist | Data Analyst | BI Developer | Analytics Engineer",
   },
+  {
+      name: "Joel Bonnie",
+      url: "https://joelcasper.com",
+      tagline: "Distributed systems and Machine Learning ",
+  },
+  {
+      name: "Erik Wang",
+      url: "https://www.erik.wang/",
+  },
+  {
+    name: "Minh Vu",
+    url: "https://minhvu.dev",
+  },
 ];
