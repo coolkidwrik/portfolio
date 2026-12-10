@@ -65,7 +65,8 @@ npx @gltf-transform/cli optimize input.glb output.glb \
 ```
 src/
 ├── data/projects.ts     # all project content (Projects page + home page cards)
-├── pages/               # HomePage, ExperiencesPage, ProjectsPage
+├── data/friends.ts      # friends' portfolio links (Friends page)
+├── pages/               # HomePage, ExperiencesPage, ProjectsPage, friendsPage, notFoundPage
 ├── utils/
 │   ├── introCanvas.tsx  # main Three.js scene
 │   ├── setup.ts         # renderer / camera / resize setup

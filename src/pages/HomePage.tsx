@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import PageTransition from "../utils/pageTransition";
 import Footer from "../utils/footer";
 import Header from "../utils/header";
@@ -162,7 +162,7 @@ function HomePage() {
           </div>
 
           {/* Content below the canvas */}
-          <div className={`content ${isScrolled ? 'transitioned' : ''} p-6 sm:p-8 md:p-12 md:pt-20 md:pb-30 lg:pt-30 lg:pb-20`}>
+          <div className={`content ${isScrolled ? 'transitioned' : ''} p-6 pb-4 sm:p-8 sm:pb-4 md:p-12 md:pt-20 md:pb-4 lg:pt-30`}>
             
             {/* Mobile: image and about-me shown here */}
             <div data-about-me className="md:hidden flex flex-col items-center text-center mb-10">
@@ -207,6 +207,15 @@ function HomePage() {
               >
                 See all projects &rarr;
               </button>
+              {/* Deliberately quieter than "See all projects": a bonus, not a main destination.
+                  The large top margin (and the content area's small bottom padding) places it
+                  closer to the footer than to the projects. */}
+              <p className="mt-16 lg:mt-36 text-sm sm:text-base text-gray-400">
+                Also check out my{" "}
+                <Link to="/Friends" className="text-[#02a5c5] hover:text-[#2cc4e2] hover:underline">
+                  friends' portfolios &rarr;
+                </Link>
+              </p>
             </section>
           </div>
           </main>
