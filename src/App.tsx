@@ -7,6 +7,7 @@ import ExperiencesPage from './pages/ExperiencesPage';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import NotFoundPage from './pages/notFoundPage';
+import FriendsPage from './pages/FriendsPage';
 import ScrollToTop from './utils/scrollToTop';
 import { MotionConfig } from 'framer-motion';
 ///////////////////////////////////////////////////////
@@ -23,6 +24,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/Experiences" element={<ExperiencesPage />} />
         <Route path="/Projects" element={<ProjectsPage />} />
+        <Route path="/Friends" element={<FriendsPage />} />
         {/* Any other URL: show a "Page not found" page instead of a blank screen */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

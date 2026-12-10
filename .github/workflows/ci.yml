@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+    # The resume repo's workflow pushes public/resume.pdf here on its own. That
+    # commit can't break the build, so it doesn't need a CI run.
+    paths-ignore:
+      - "public/resume.pdf"
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+# Cancel an in-progress run when a newer commit is pushed to the same branch/PR
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, type check & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # Also catches file-name casing mistakes (e.g. importing "./HeroLinks" when
+      # the file is "heroLinks.tsx"): they work on macOS but fail on Linux, which
+      # is what this runner and Vercel use.
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build

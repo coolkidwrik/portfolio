@@ -51,6 +51,9 @@ const NotFoundPage = () => {
             <Link to="/Experiences" className={`${secondaryButton} ${buttonSizes.md}`}>
               Experiences
             </Link>
+            <Link to="/Friends" className={`${secondaryButton} ${buttonSizes.md}`}>
+              Friends
+            </Link>
           </nav>
         </main>
       </div>

@@ -62,7 +62,7 @@ const Header: React.FC = () => {
           href={RESUME_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Résumé (opens in new tab)"
+          aria-label="Resume (opens in new tab)"
           className="text-[#02a5c5] hover:text-[#2cc4e2] hover:underline transition duration-300
                      sm:no-underline sm:hover:no-underline sm:rounded-full sm:border sm:border-[#02a5c5] sm:bg-black/40 sm:px-3 sm:py-0.5 sm:hover:border-[#2cc4e2]"
         >

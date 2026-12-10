@@ -15,7 +15,7 @@ const Footer = () => {
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn (opens in new tab)">
           <FaLinkedin aria-hidden="true" className="text-2xl sm:text-3xl footer-social-icon" />
         </a>
-        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" title="Résumé" aria-label="Résumé (opens in new tab)">
+        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" title="Resume" aria-label="Resume (opens in new tab)">
           <FaFile aria-hidden="true" className="text-2xl sm:text-3xl footer-social-icon" />
         </a>
       </div>
