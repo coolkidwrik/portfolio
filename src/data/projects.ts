@@ -52,19 +52,21 @@ export const projects: Project[] = [
   {
     id: "spotify-stats",
     title: "Spotify Stats",
-    tech: ["Next.js", "TypeScript", "Supabase", "Spotify API", "Cron jobs"],
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Spotify API", "Last.fm", "MusicBrainz"],
     date: "2026",
     description:
-      "A web application that uses the Spotify API to display statistics on my listening habits and provide insights into my music preferences. The application displays various statistics, including top artists, top tracks, and listening history.",
+      "A listening-analytics site that collects my Spotify play history every hour, enriches it with tags and lyric language from Last.fm and MusicBrainz, and scores any new song against a profile built from what I actually listen to.",
     highlights: [
-      "Set up endpoints for a cron job that collects data from the Spotify API every hour.",
-      "Designed a relational database on Supabase to store data from the cron job.",
-      "Developed the frontend to display data from the Spotify API and Supabase, showing current and comparative statistics.",
+      "Built an hourly ingestion pipeline that is idempotent by schema design: retries and duplicate runs are no-ops, and every run is audit-logged.",
+      "Migrated a denormalized Postgres schema to BCNF on live data with zero downtime and no data loss, using an expand → migrate → contract migration.",
+      "Enriched 97.5% of tracks through a rate-limited background resolver that never blocks ingestion.",
+      "Built \"Would I like it?\": an IDF-weighted, recency-decayed tag profile of my listening, compared with any song by cosine similarity.",
+      "Traced a production stall to a database connection-pooler mismatch using pg_stat_activity, and made each page section fail independently instead of taking down the page.",
     ],
     codeUrl: "https://github.com/coolkidwrik/Spotify_Stats",
     liveUrl: "https://ckwrik-spotify-stats.vercel.app/",
     featured: {
-      pitch: "A live dashboard of my listening habits, fed by an hourly data pipeline into a Postgres database.",
+      pitch: "Listening analytics built on an hourly data pipeline, a normalized Postgres schema and a song-similarity model based on my own plays.",
       video: "/media/spotify.mp4",
       poster: "/media/spotify-poster.webp",
     },
