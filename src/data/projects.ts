@@ -7,7 +7,7 @@
 export interface FeaturedInfo {
   /** One sentence: what it is and why it's interesting. Shown on both pages. */
   pitch: string;
-  /** Looping clip in /public/media (muted, ~13 s, 1280×720). */
+  /** Looping clip in /public/media (muted, ~10–25 s, 1280×720). */
   video: string;
   /** Still image shown before the clip plays, and instead of it for reduced motion. */
   poster: string;
@@ -29,6 +29,28 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "globe-quiz",
+    title: "Globe Quiz",
+    tech: ["Next.js", "TypeScript", "Three.js", "React Three Fiber", "Zod", "Vitest", "Playwright"],
+    date: "2026",
+    description:
+      "A geography quiz played on an interactive 3D globe: six game modes, filters for continents, regions and groups like the EU or G20, and challenge links that replay the exact same rounds.",
+    highlights: [
+      "Designed the game engine in pure TypeScript (seeded randomness, a timestamp-driven round state machine and scoring) with no React or browser dependencies, so it can also re-score games on a server.",
+      "Tested with 110 Vitest unit tests (about 99% coverage of the engine) and Playwright end-to-end tests that click real countries on the WebGL globe; CI runs linting, formatting and type checks plus both test suites on every push.",
+      "Rebuilt the travel blog's globe as a reusable component: TopoJSON cut the map data from 709 KB to 104 KB, drags aren't counted as clicks, the camera flies to a point inside each country, and it falls back gracefully without WebGL.",
+      "Matched typed answers forgivingly (accents, punctuation, aliases and small typos) without accepting a different country (Niger is not Nigeria).",
+      "Built in accessibility: screen-reader announcements, a colour-blind-safe palette with icons, reduced-motion camera flights and a fully keyboard-playable mode.",
+    ],
+    codeUrl: "https://github.com/coolkidwrik/Country_Game",
+    liveUrl: "https://ckwrik-country-game.vercel.app/",
+    featured: {
+      pitch: "A geography quiz on a 3D globe with six game modes, built on a fully tested TypeScript game engine.",
+      video: "/media/country.mp4",
+      poster: "/media/country-poster.webp",
+    },
+  },
   {
     id: "travel-blog",
     title: "Travel Blog",
@@ -230,7 +252,7 @@ export const projects: Project[] = [
 ];
 
 /** Featured projects, in display order. */
-const FEATURED_ORDER = ["travel-blog", "spotify-stats", "shaders"];
+const FEATURED_ORDER = ["globe-quiz", "travel-blog", "spotify-stats", "shaders"];
 
 export const featuredProjects = FEATURED_ORDER.map((id) => projects.find((p) => p.id === id)).filter(
   (p): p is Project & { featured: FeaturedInfo } => !!p?.featured,

@@ -196,7 +196,8 @@ function HomePage() {
             {/* Featured projects: same data as the Projects page (src/data/projects.ts) */}
             <section aria-labelledby="home-featured-heading" className="mt-20 w-full flex flex-col items-center">
               <h2 id="home-featured-heading" className="heading mb-6 text-center">Featured projects</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full max-w-6xl">
+              {/* Two columns (a 2×2 grid for four projects) so no card sits alone on a row */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl">
                 {featuredProjects.map((project) => (
                   <FeaturedProjectCard key={project.id} project={project} />
                 ))}
