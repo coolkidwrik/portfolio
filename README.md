@@ -82,7 +82,7 @@ src/
 │   ├── header.tsx, footer.tsx, contentSection.tsx, pageTransition.tsx
 │   └── scrollToAboutMe.ts
 ├── assets/
-│   ├── glb/             # 3D models, meshopt-compressed (see Credits)
+│   ├── glb/             # 3D models, meshopt-compressed (see License)
 │   └── images/          # scene background
 ├── App.tsx              # routes
 ├── App.css, index.css   # global and component styles
@@ -124,13 +124,35 @@ The resume at [`/resume.pdf`](https://ckwrik.vercel.app/resume.pdf) is built aut
 2. The workflow compiles it with TeX Live (the same distribution Overleaf uses) and commits the PDF, plus a preview image, back to that repo.
 3. It then commits only the PDF to this repo's `dev` branch as `public/resume.pdf`, using a fine-grained token that can write to this repository and nothing else.
 
-## Credits
+## License
 
-The 3D models are from Sketchfab:
+The code in this repository is released under the [MIT License](LICENSE).
 
-- **Space Boi** by [silvercrow101](https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60)
-- **Tenhun Falling Spaceman (fanart)** by [wallmasterr](https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a259f41fd99e6f56eee686dc5)
-- **Benny Space Man** by [Espeon](https://sketchfab.com/3d-models/benny-space-man-e1d53a3e44a04a649bb51fbe927c0ce9)
+### Third-party content
+
+The 3D models are not my work and keep their own licenses. The MIT license above does not apply
+to them.
+
+| Model | Author | Source | License |
+| --- | --- | --- | --- |
+| Space Boi (`space_boi.glb`) | silvercrow101 | [Sketchfab](https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit required, no commercial use |
+| Tenhun Falling Spaceman (FanArt) (`space_man.glb`) | wallmasterr | [Sketchfab](https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a259f41fd99e6f56eee686dc5) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit required |
+| Benny Space Man (`benny.glb`) | Astral Star | [Sketchfab](https://sketchfab.com/3d-models/benny-space-man-e1d53a3e44a04a649bb51fbe927c0ce9) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit required |
+
+Changes made: all three models were compressed for the web (meshopt geometry compression and
+WebP textures at up to 1024 px). Their shapes and animations are unchanged.
+
+Because Space Boi is licensed for non-commercial use only, anyone reusing this code in a
+commercial project needs to replace that model.
+
+npm packages the site depends on (React, three.js and others) keep their own licenses, listed in
+each package under `node_modules`.
+
+### Personal content
+
+My profile photo, résumé, project screenshots and demo clips (`public/profile_pic*.webp`,
+`public/resume.pdf`, `public/og-image.jpg`, `public/media/`) and the written content about me
+are not covered by the MIT license. All rights reserved.
 
 ## Contact
 
